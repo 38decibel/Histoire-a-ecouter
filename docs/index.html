@@ -30,7 +30,9 @@
   .big { background:var(--gold); color:#2a1d00; font-size:24px; font-weight:800; padding:20px 34px; border-radius:40px;
          box-shadow:0 6px 0 #c79a1a, 0 10px 20px #0006; }
   .big:active { transform:translateY(4px); box-shadow:0 2px 0 #c79a1a; }
+  .big:disabled { opacity:.6; }
   .small { background:#ffffff22; color:var(--txt); padding:10px 16px; border-radius:20px; font-size:15px; }
+  .small:disabled { opacity:.4; }
   .stars { font-size:46px; letter-spacing:10px; min-height:60px; }
   .stars span { display:inline-block; opacity:.25; filter:grayscale(1); transition:all .8s; }
   .stars span.got { opacity:1; filter:none; animation: pop 1s ease; }
@@ -56,18 +58,49 @@
   #loading { width:220px; height:10px; background:#ffffff22; border-radius:6px; overflow:hidden; }
   #loading i { display:block; height:100%; width:0; background:var(--gold); transition:width .2s; }
   .hint { font-size:14px; opacity:.7; }
-  #vol { width:160px; accent-color: var(--gold); }
-  #cd { width:100%; max-width:560px; height:12px; background:#ffffff22; border-radius:8px; overflow:hidden; }
-  #cd i { display:block; height:100%; width:100%; background:var(--gold); border-radius:8px; transition: width .1s linear, background .5s; }
-  #cd.urgent i { background:#ff8a65; }
-  #cd-txt { font-size:15px; opacity:.85; min-height:20px; margin-top:-8px; }
+
+  /* barre de progression globale (style lecteur audio) */
+  #prog { width:100%; max-width:560px; padding:4px 4px 0; }
+  #prog[hidden] { display:none; }
+  .ptime { display:flex; justify-content:space-between; align-items:baseline; font-size:15px; font-variant-numeric:tabular-nums; opacity:.92; }
+  #p-chap { font-weight:800; color:var(--gold); }
+  .pbar { position:relative; height:12px; background:#ffffff22; border-radius:8px; overflow:hidden; margin:6px 0 2px; }
+  #p-fill { position:absolute; left:0; top:0; bottom:0; width:0; background:var(--gold); transition:width .25s linear; }
+  .pbar b { position:absolute; top:0; bottom:0; width:2px; background:#0009; }
+
+  /* anneau du compte à rebours pendant les choix */
+  #ring { position:relative; width:96px; height:96px; }
+  #ring svg { width:100%; height:100%; transform:rotate(-90deg); }
+  #ring .trk { fill:none; stroke:#ffffff33; stroke-width:9; }
+  #ring .arc { fill:none; stroke:var(--gold); stroke-width:9; stroke-linecap:round; transition: stroke-dashoffset .1s linear, stroke .5s; }
+  #ring.urgent .arc { stroke:#ff8a65; }
+  #ring span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:800; }
+  #cd-txt { font-size:16px; opacity:.9; min-height:22px; }
+
   .opt.auto { animation: glow .9s ease infinite; outline:5px solid var(--gold); }
   @keyframes glow { 50% { transform: scale(1.06); } }
   .twinkle { position:fixed; inset:0; pointer-events:none; z-index:-1; }
+
+  /* réglages parent : bouton discret, à ouvrir par appui long */
+  #gear { position:fixed; top:calc(env(safe-area-inset-top) + 8px); right:10px; z-index:5; width:44px; height:44px; border-radius:22px;
+          background:#ffffff1a; color:var(--txt); font-size:22px; opacity:.4; -webkit-touch-callout:none; user-select:none; }
+  .ov { position:fixed; inset:0; background:#0009; display:flex; align-items:center; justify-content:center; z-index:10; padding:16px; }
+  .ov[hidden] { display:none; }
+  .card { background:#2b2360; border-radius:20px; padding:22px; width:min(92vw, 400px); display:flex; flex-direction:column; gap:14px; box-shadow:0 10px 30px #000a; }
+  .card h2 { margin:0; font-size:22px; }
+  .card label { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:16px; }
+  .card input[type=range] { width:55%; accent-color:var(--gold); }
+  .card .col { display:flex; flex-direction:column; gap:10px; }
+  .card .col button { width:100%; }
 </style>
 </head>
 <body class="s-accueil">
 <canvas class="twinkle" id="sky"></canvas>
+
+<div id="prog" hidden>
+  <div class="ptime"><span id="t-el">0:00</span><span id="p-chap"></span><span id="t-rem">≈ 0:00</span></div>
+  <div class="pbar" id="pbar"><i id="p-fill"></i></div>
+</div>
 
 <section class="screen on" id="s-start">
   <div class="moon">⭐</div>
@@ -76,6 +109,7 @@
     Au son du carillon, l'enfant dit sa réponse à voix haute&nbsp;: <b>vous touchez le bouton</b> correspondant.</p>
   <div id="loading"><i></i></div>
   <button class="big" id="btn-start" disabled>Chargement…</button>
+  <button class="big" id="btn-resume" hidden disabled>▶ Reprendre l'histoire</button>
   <p class="hint">≈ 12 minutes · mettez le son 🔊</p>
 </section>
 
@@ -92,9 +126,9 @@
   <div class="stars" id="stars2"></div>
   <div id="question"></div>
   <div id="options"></div>
-  <div id="cd"><i></i></div>
+  <div id="ring"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" id="ring-arc" cx="50" cy="50" r="44"/></svg><span id="ring-n">30</span></div>
   <div id="cd-txt"></div>
-  <div class="bar"><button class="small" id="btn-replay">🔁 Réécouter</button> <button class="small btn-pause">⏸ Pause</button></div>
+  <div class="bar"><button class="small" id="btn-replay">🔁 Répéter la question</button> <button class="small btn-pause">⏸ Pause</button></div>
 </section>
 
 <section class="screen" id="s-end">
@@ -104,9 +138,21 @@
   <button class="big" id="btn-again">✨ Une nouvelle aventure</button>
 </section>
 
-<div class="bar" style="padding:10px 0 14px; opacity:.8">
-  <label class="hint">Fond sonore <input type="range" id="vol" min="0" max="1" step="0.05" value="0.6"></label>
-  <button class="small" id="btn-restart" style="display:none">⟲ Recommencer</button>
+<button id="gear" title="Appui long : réglages parent" aria-label="Réglages parent">⚙</button>
+
+<div class="ov" id="parent" hidden>
+  <div class="card">
+    <h2>Réglages parent</h2>
+    <label>Voix <input type="range" id="vol-voix" min="0" max="1" step="0.05" value="1"></label>
+    <label>Ambiance <input type="range" id="vol" min="0" max="1" step="0.05" value="0.6"></label>
+    <label>Musique d'attente <input type="range" id="vol-wait" min="0" max="1" step="0.05" value="0.7"></label>
+    <div class="col">
+      <button class="small" id="btn-undo">⏮ Revenir au choix précédent</button>
+      <button class="small" id="btn-passage">⟲ Recommencer ce passage</button>
+      <button class="small" id="btn-restart">⟲ Recommencer l'histoire</button>
+      <button class="small" id="btn-close">Fermer</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -119,17 +165,39 @@ const SCENES = {
   grotte:  { icon: '✨', title: 'La grotte des lucioles' },
   final:   { icon: '🧚', title: 'Lumina' },
 };
+const CHAP = ['Préambule', 'Forêt', 'Rivière', 'Colline', 'Final'];
+const chapOf = id => /^P/.test(id) ? 0 : /^E1/.test(id) ? 1 : /^E2/.test(id) ? 2 : /^E3/.test(id) ? 3 : 4;
+const SAVE_KEY = 'lumina-save';
 const $ = s => document.querySelector(s);
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
 let SC, META, ctx, master, ambBus, voiceBus, waitBus;
 const raw = {};            // ArrayBuffer compressés (tout est préchargé)
 const decoded = new Map(); // AudioBuffer décodés (petit cache)
-let vars = {}, stars = 0, node = null, voiceSrc = null, clipT0 = 0, ambTimer = null, pendingAmb = [];
+let vars = {}, stars = 0, hist = [];
+let node = null, curId = null;       // scène en cours (id et objet)
+let segStart = 0;                     // temps d'histoire au début du nœud courant
+let doneSec = 0, TOTAL0 = 0;          // secondes de voix terminées ; durée espérée au départ
+let cur = { dur: 0, t0: 0, playing: false }; // clip de voix en cours
+let voiceSrc = null, ambTimer = null, pendingAmb = [];
 let amb = { name: null, src: null, gain: null }, wait = { src: null, gain: null };
-let wakeLock = null, paused = false;
+let gen = 0;                          // incrémenté à chaque arrêt : annule les lectures en attente
+let wakeLock = null, paused = false, cdTimer = null;
+const plainPlays = new Set(), dMemo = new Map(), rMemo = new Map();
+const silent = new Audio(silentWavURL()); // lecteur silencieux : garde les contrôles de l'écran verrouillé
+silent.loop = true;
 
 // ---------- chargement ----------
 async function boot() {
   [SC, META] = await Promise.all([fetch('scenario.json').then(r => r.json()), fetch('clips.json').then(r => r.json())]);
+  for (const n of Object.values(SC.nodes)) if (n.play && !n.play.includes('{')) plainPlays.add(n.play);
+  const acc = [0, 0, 0, 0, 0];
+  distribute(SC.start, 1, acc);
+  TOTAL0 = acc.reduce((a, b) => a + b, 0);
+  buildBar(acc);
+  if (load()) $('#btn-resume').hidden = false;
+
   const files = Object.keys(META).map(id => 'audio/clips/' + id + '.mp3')
     .concat(['accueil', 'foret', 'riviere', 'soir', 'nuit', 'grotte', 'feerique', 'berceuse', 'attente'].map(a => 'audio/amb/' + a + '.mp3'));
   let done = 0;
@@ -150,7 +218,10 @@ async function boot() {
   await Promise.all([worker(), worker(), worker(), worker()]);
   $('#loading').style.visibility = 'hidden';
 }
-function enableStart() { const b = $('#btn-start'); if (b.disabled) { b.disabled = false; b.textContent = '▶ Commencer'; } }
+function enableStart() {
+  const b = $('#btn-start');
+  if (b.disabled) { b.disabled = false; b.textContent = load() ? '✨ Nouvelle aventure' : '▶ Commencer'; $('#btn-resume').disabled = false; }
+}
 
 async function buffer(path) {
   if (decoded.has(path)) return decoded.get(path);
@@ -161,13 +232,66 @@ async function buffer(path) {
   return b;
 }
 
+// ---------- durées : estimation pour la barre de progression ----------
+// Un clip « modèle » (ex. P03-{couleur}) regroupe plusieurs fichiers : on prend leur durée moyenne.
+function clipIds(tpl) {
+  if (!tpl.includes('{')) return META[tpl] ? [tpl] : [];
+  const re = new RegExp('^' + tpl.split(/\{\w+\}/).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.+') + '$');
+  return Object.keys(META).filter(k => re.test(k) && !plainPlays.has(k));
+}
+function dOf(id) {
+  if (!dMemo.has(id)) {
+    const ids = clipIds(SC.nodes[id].play);
+    dMemo.set(id, ids.length ? ids.reduce((s, k) => s + META[k].dur, 0) / ids.length : 0);
+  }
+  return dMemo.get(id);
+}
+function kids(id) {
+  const n = SC.nodes[id];
+  if (n.end) return [];
+  if (n.choice) return n.choice.options.map(o => o.next || n.choice.next);
+  return n.next ? [n.next] : [];
+}
+// durée espérée de tout ce qui suit la fin du clip de ce nœud (choix équiprobables)
+function restFrom(id) {
+  if (!rMemo.has(id)) {
+    const ks = kids(id);
+    rMemo.set(id, ks.length ? ks.reduce((s, k) => s + dOf(k) + restFrom(k), 0) / ks.length : 0);
+  }
+  return rMemo.get(id);
+}
+// répartit la durée espérée par chapitre (pour les séparations de la barre)
+function distribute(id, p, acc) {
+  acc[chapOf(id)] += p * dOf(id);
+  const ks = kids(id);
+  ks.forEach(k => distribute(k, p / ks.length, acc));
+}
+function buildBar(acc) {
+  const pb = $('#pbar'); let cum = 0;
+  acc.forEach((v, i) => {
+    cum += 100 * v / TOTAL0;
+    if (i < acc.length - 1) { const b = document.createElement('b'); b.style.left = cum + '%'; pb.appendChild(b); }
+  });
+  $('#t-rem').textContent = '≈ ' + fmt(TOTAL0) + ' restant';
+}
+
 // ---------- audio ----------
+function silentWavURL() {
+  const n = 8000, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+  w(36, 'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128); // silence en PCM 8 bits
+  return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+}
 function initAudio() {
   ctx = new (window.AudioContext || window.webkitAudioContext)();
   master = ctx.createGain(); master.connect(ctx.destination);
-  voiceBus = ctx.createGain(); voiceBus.connect(master);
+  voiceBus = ctx.createGain(); voiceBus.gain.value = +$('#vol-voix').value; voiceBus.connect(master);
   ambBus = ctx.createGain(); ambBus.gain.value = +$('#vol').value; ambBus.connect(master);
-  waitBus = ctx.createGain(); waitBus.gain.value = 0.7; waitBus.connect(ambBus);
+  waitBus = ctx.createGain(); waitBus.gain.value = +$('#vol-wait').value; waitBus.connect(ambBus);
 }
 function fadeOut(g, src, t = 2) {
   if (!g) return;
@@ -199,26 +323,66 @@ async function startWait() {
 function stopWait() { if (wait.src) fadeOut(wait.gain, wait.src, 0.6); wait = { src: null, gain: null }; }
 
 function playClip(id) {
+  const g = gen;
   return new Promise(async resolve => {
     const buf = await buffer('audio/clips/' + id + '.mp3');
+    if (g !== gen) return; // arrêté entre-temps
     const src = ctx.createBufferSource(); src.buffer = buf; src.connect(voiceBus);
-    voiceSrc = src; src.onended = () => { if (voiceSrc === src) { voiceSrc = null; clearInterval(ambTimer); resolve(); } };
+    voiceSrc = src;
+    src.onended = () => {
+      if (voiceSrc === src) {
+        voiceSrc = null; cur.playing = false; doneSec += buf.duration;
+        clearInterval(ambTimer); resolve();
+      }
+    };
     const m = META[id] || {};
     if (m.amb) setAmb(m.amb);
     pendingAmb = (m.ambAt || []).slice();
-    clipT0 = ctx.currentTime + 0.05;
-    src.start(clipT0);
+    cur = { dur: buf.duration, t0: ctx.currentTime + 0.05, playing: true };
+    src.start(cur.t0);
     clearInterval(ambTimer);
     ambTimer = setInterval(() => {
-      const t = ctx.currentTime - clipT0;
+      const t = ctx.currentTime - cur.t0;
       while (pendingAmb.length && pendingAmb[0].at <= t) setAmb(pendingAmb.shift().amb);
     }, 200);
   });
 }
 
+// ---------- temps écoulé / restant ----------
+function posInClip() { return cur.playing ? clamp(ctx.currentTime - cur.t0, 0, cur.dur) : 0; }
+function elapsed() { return doneSec + posInClip(); }
+function remaining() {
+  if (!curId) return TOTAL0;
+  return cur.playing ? (cur.dur - posInClip()) + restFrom(curId) : restFrom(curId);
+}
+function tick() {
+  if (!ctx) return;
+  const el = elapsed(), rem = remaining(), tot = el + rem;
+  $('#p-fill').style.width = (tot ? 100 * el / tot : 0) + '%';
+  $('#t-el').textContent = fmt(el);
+  $('#t-rem').textContent = '≈ ' + fmt(rem) + ' restant';
+  $('#p-chap').textContent = curId ? CHAP[chapOf(curId)] : '';
+  try {
+    if (tot > 0 && navigator.mediaSession?.setPositionState)
+      navigator.mediaSession.setPositionState({ duration: tot, position: clamp(el, 0, tot), playbackRate: 1 });
+  } catch (e) {}
+}
+setInterval(tick, 250);
+
+// ---------- sauvegarde de la progression ----------
+function save(id) { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ id, vars, stars, done: doneSec })); } catch (e) {} }
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); return s && SC && SC.nodes[s.id] ? s : null; }
+  catch (e) { return null; }
+}
+function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+
 // ---------- scénario ----------
-const fill = s => { for (let k = 0; k < 3; k++) s = s.replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? ''); return s.replace(/ ([?!:])/g, '\u00a0$1'); };
-function show(id) { document.querySelectorAll('.screen').forEach(e => e.classList.toggle('on', e.id === id)); }
+const fill = s => { for (let k = 0; k < 3; k++) s = s.replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? ''); return s.replace(/ ([?!:])/g, ' $1'); };
+function show(id) {
+  document.querySelectorAll('.screen').forEach(e => e.classList.toggle('on', e.id === id));
+  $('#prog').hidden = !(id === 's-play' || id === 's-choice');
+}
 function setScene(name) {
   document.body.className = 's-' + name;
   $('#scene-icon').textContent = SCENES[name].icon;
@@ -229,23 +393,32 @@ function renderStars() {
   $('#stars').innerHTML = html; $('#stars2').innerHTML = html;
 }
 
-async function go(id) {
-  node = SC.nodes[id];
-  const n = node;
-  if (n.scene) setScene(n.scene);
+// nouvelle scène : tirages et variables, puis lecture
+function enter(id) {
+  const n = SC.nodes[id];
   if (n.random) Object.assign(vars, n.random[Math.floor(Math.random() * n.random.length)]);
   if (n.set) Object.assign(vars, n.set);
+  save(id);
+  run(id, true);
+}
+// lecture d'un nœud (sans retirage) puis suite du parcours
+async function run(id, fresh) {
+  const n = SC.nodes[id];
+  curId = id; node = n;
+  if (fresh) segStart = doneSec;
+  if (n.scene) setScene(n.scene);
   show('s-play');
   await playClip(fill(n.play));
-  if (node !== n) return; // recommencé entre-temps
+  if (curId !== id || node !== n) return;
   if (n.star) { stars = Math.max(stars, n.star); renderStars(); }
-  if (n.choice) return ask(n);
+  if (n.choice) return ask(id);
   if (n.end) return finish();
-  go(n.next);
+  enter(n.next);
 }
 
-function ask(n) {
-  const c = n.choice;
+function ask(id) {
+  const n = SC.nodes[id], c = n.choice;
+  hist.push({ id, vars: { ...vars }, stars, done: segStart }); // état juste avant ce choix
   $('#question').textContent = fill(c.question);
   const box = $('#options'); box.innerHTML = '';
   box.className = c.options.length === 5 ? 'n5' : c.options.length === 3 ? 'n3' : '';
@@ -256,21 +429,21 @@ function ask(n) {
     const ic = o.sac ? sacSVG(o.sac) : fill(o.icon);
     b.innerHTML = `<span class="ic">${ic}</span><span>${fill(o.label)}</span>`;
     b.onclick = () => {
-      if (node !== n) return;
+      if (curId !== id) return;
       stopCountdown(); stopWait();
       if (c.var) vars[c.var] = o.value;
-      go(o.next || c.next);
+      enter(o.next || c.next);
     };
     box.appendChild(b);
   });
   show('s-choice');
   startWait();
-  startCountdown(n, () => {
+  startCountdown(id, () => {
     // personne n'a répondu : le hasard choisit à la place du parent
     const btns = [...box.querySelectorAll('.opt')];
     const b = btns[Math.floor(Math.random() * btns.length)];
     b.classList.add('auto'); $('#cd-txt').textContent = '✨ Le hasard a choisi !';
-    setTimeout(() => { if (node === n) b.onclick(); }, 1200);
+    setTimeout(() => { if (curId === id) b.onclick(); }, 1200);
   });
 }
 
@@ -293,23 +466,24 @@ function sacSVG(c) {
   </svg>`;
 }
 
-// ---------- compte à rebours pendant les choix ----------
-let cdTimer = null;
-function startCountdown(n, onDone) {
+// ---------- compte à rebours pendant les choix (anneau) ----------
+const RING_C = 2 * Math.PI * 44;
+function startCountdown(id, onDone) {
   const total = SC.choiceTimeout || 30;
   let left = total, last = performance.now();
-  const bar = $('#cd'), txt = $('#cd-txt');
+  const arc = $('#ring-arc'), num = $('#ring-n'), ring = $('#ring');
+  arc.style.strokeDasharray = RING_C + ' ' + RING_C;
   const render = () => {
-    bar.firstElementChild.style.width = Math.max(0, 100 * left / total) + '%';
-    bar.classList.toggle('urgent', left <= 5);
-    txt.textContent = '⏳ ' + Math.max(0, Math.ceil(left)) + ' s';
+    arc.style.strokeDashoffset = RING_C * (1 - Math.max(0, left) / total);
+    ring.classList.toggle('urgent', left <= 5);
+    num.textContent = Math.max(0, Math.ceil(left));
   };
-  clearInterval(cdTimer); render();
+  clearInterval(cdTimer); $('#cd-txt').textContent = ''; render();
   cdTimer = setInterval(() => {
     const now = performance.now();
     if (!paused) left -= (now - last) / 1000;
     last = now;
-    if (node !== n) return clearInterval(cdTimer);
+    if (curId !== id) return clearInterval(cdTimer);
     render();
     if (left <= 0) { clearInterval(cdTimer); onDone(); }
   }, 100);
@@ -317,22 +491,54 @@ function startCountdown(n, onDone) {
 function stopCountdown() { clearInterval(cdTimer); }
 
 function finish() {
+  cur.playing = false;
+  clearSave();
   show('s-end');
-  setTimeout(() => { if (!node || node.end) setAmb(null); }, 60000);
+  silent.pause();
+  setMedia('none');
+  setTimeout(() => { if (curId && SC.nodes[curId].end) setAmb(null); }, 60000);
   releaseWake();
 }
 
-async function start() {
+// ---------- démarrage, arrêt, retour ----------
+async function start(resume = false) {
   if (!ctx) initAudio();
+  silent.play().catch(() => {});       // lancé pendant le geste de l'utilisateur
   await ctx.resume();
-  vars = {}; stars = 0; renderStars(); paused = false; setPauseLabels();
-  $('#btn-restart').style.display = '';
-  requestWake();
-  go(SC.start);
+  stopAll(); setAmb(null);
+  paused = false; setPauseLabels(); requestWake();
+  const s = resume ? load() : null;
+  hist = [];
+  if (s) {
+    vars = { ...s.vars }; stars = s.stars; doneSec = s.done; renderStars();
+    setMedia('playing'); run(s.id, true);
+  } else {
+    vars = {}; stars = 0; doneSec = 0; renderStars(); clearSave();
+    setMedia('playing'); enter(SC.start);
+  }
 }
+// arrête la voix, les attentes et les minuteries ; annule les lectures en cours
 function stopAll() {
-  node = null; stopWait(); stopCountdown(); clearInterval(ambTimer);
+  gen++; cur.playing = false;
+  stopWait(); stopCountdown(); clearInterval(ambTimer); pendingAmb = [];
   if (voiceSrc) { const s = voiceSrc; voiceSrc = null; s.onended = null; try { s.stop(); } catch (e) {} }
+}
+// recommence le passage en cours (même tirages)
+function restartPassage() {
+  if (!curId) return;
+  const id = curId;
+  closeParent(); stopAll(); run(id, true);
+}
+// revient au choix précédent : état et réponse d'avant
+function undoChoice() {
+  while (hist.length && hist[hist.length - 1].id === curId) hist.pop();
+  const s = hist.pop();
+  closeParent();
+  if (!s) return;
+  stopAll();
+  vars = { ...s.vars }; stars = s.stars; doneSec = s.done;
+  renderStars(); save(s.id);
+  run(s.id, true);
 }
 
 // ---------- écran allumé ----------
@@ -340,24 +546,65 @@ async function requestWake() { try { wakeLock = await navigator.wakeLock?.reques
 function releaseWake() { try { wakeLock?.release(); } catch (e) {} wakeLock = null; }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && node && !node.end) requestWake(); });
 
-// ---------- boutons ----------
-$('#btn-start').onclick = start;
-$('#btn-again').onclick = () => { stopAll(); setAmb(null); start(); };
-$('#btn-restart').onclick = () => { if (confirmRestart()) { stopAll(); setAmb(null); start(); } };
-function confirmRestart() { const b = $('#btn-restart'); if (b.dataset.armed) { delete b.dataset.armed; b.textContent = '⟲ Recommencer'; return true; }
-  b.dataset.armed = 1; b.textContent = 'Toucher encore pour recommencer'; setTimeout(() => { delete b.dataset.armed; b.textContent = '⟲ Recommencer'; }, 3000); return false; }
-const setPauseLabels = () => document.querySelectorAll('.btn-pause').forEach(b => b.textContent = paused ? '▶ Reprendre' : '⏸ Pause');
-document.querySelectorAll('.btn-pause').forEach(btn => btn.onclick = async () => {
+// ---------- écran verrouillé (Media Session) ----------
+function setMedia(state) {
+  if (!('mediaSession' in navigator)) return;
+  try {
+    if (!navigator.mediaSession.metadata && typeof MediaMetadata !== 'undefined')
+      navigator.mediaSession.metadata = new MediaMetadata({ title: SC.title, artist: 'Histoire interactive',
+        artwork: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }] });
+    navigator.mediaSession.playbackState = state;
+  } catch (e) {}
+}
+if ('mediaSession' in navigator) {
+  const h = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch (e) {} };
+  h('play', () => { if (paused) togglePause(); });
+  h('pause', () => { if (!paused) togglePause(); });
+}
+
+// ---------- pause ----------
+async function togglePause() {
+  if (!ctx) return;
   paused = !paused; setPauseLabels();
-  if (paused) await ctx.suspend(); else await ctx.resume();
-});
-$('#btn-replay').onclick = async () => {
-  const n = node; if (!n) return;
-  stopCountdown(); stopWait(); show('s-play');
-  await playClip(fill(n.play));
-  if (node === n) ask(n);
-};
+  if (paused) { await ctx.suspend(); silent.pause(); }
+  else { await ctx.resume(); silent.play().catch(() => {}); }
+  setMedia(paused ? 'paused' : 'playing');
+}
+const setPauseLabels = () => document.querySelectorAll('.btn-pause').forEach(b => b.textContent = paused ? '▶ Reprendre' : '⏸ Pause');
+
+// ---------- réglages parent ----------
+function openParent() {
+  $('#btn-undo').disabled = !hist.length;
+  $('#btn-passage').disabled = !curId;
+  $('#parent').hidden = false;
+}
+function closeParent() { $('#parent').hidden = true; }
+const gear = $('#gear');
+let pressT = null;
+gear.addEventListener('pointerdown', () => { pressT = setTimeout(() => { pressT = null; openParent(); }, 1200); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => gear.addEventListener(ev, () => { clearTimeout(pressT); pressT = null; }));
+gear.addEventListener('contextmenu', e => e.preventDefault());
+
+$('#btn-close').onclick = closeParent;
+$('#btn-undo').onclick = undoChoice;
+$('#btn-passage').onclick = restartPassage;
 $('#vol').oninput = e => { if (ambBus) ambBus.gain.value = +e.target.value; };
+$('#vol-voix').oninput = e => { if (voiceBus) voiceBus.gain.value = +e.target.value; };
+$('#vol-wait').oninput = e => { if (waitBus) waitBus.gain.value = +e.target.value; };
+
+// ---------- boutons ----------
+$('#btn-start').onclick = () => start(false);
+$('#btn-resume').onclick = () => start(true);
+$('#btn-again').onclick = () => start(false);
+$('#btn-restart').onclick = () => { if (confirmRestart()) { closeParent(); start(false); } };
+function confirmRestart() { const b = $('#btn-restart'); if (b.dataset.armed) { delete b.dataset.armed; b.textContent = '⟲ Recommencer l\'histoire'; return true; }
+  b.dataset.armed = 1; b.textContent = 'Toucher encore pour recommencer'; setTimeout(() => { delete b.dataset.armed; b.textContent = '⟲ Recommencer l\'histoire'; }, 3000); return false; }
+document.querySelectorAll('.btn-pause').forEach(btn => btn.onclick = togglePause);
+$('#btn-replay').onclick = () => {
+  if (!curId) return;
+  stopCountdown(); stopWait();
+  run(curId, false); // répète la question, sans changer le point de retour
+};
 
 // ---------- ciel étoilé discret ----------
 (function sky() {

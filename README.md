@@ -8,6 +8,12 @@ Chaque choix ouvre une vraie scène différente (lapin ou hérisson, lutin music
 L'application est dans `docs/` : un site statique (HTML/JS, sans serveur) installable sur l'écran d'accueil
 du téléphone (PWA) et utilisable hors connexion une fois chargé.
 
+**Commandes du lecteur** : barre de progression avec temps écoulé et temps restant estimé, découpée par chapitre ;
+anneau de compte à rebours pendant les choix ; « Répéter la question » ; pause et commandes de l'écran verrouillé ;
+reprise automatique après une interruption (« Reprendre l'histoire »).
+**Réglages parent** : appui long (1,2 s) sur le bouton ⚙ en haut à droite. On y règle les volumes (voix, ambiance,
+musique d'attente), on revient au choix précédent, on recommence le passage en cours ou l'histoire entière.
+
 - **GitHub Pages** : Settings → Pages → *Deploy from a branch* → `main` / `/docs`.
   ⚠️ Sur un dépôt **privé**, GitHub Pages demande un compte GitHub Pro (sinon : rendre le dépôt public,
   ou brancher le dépôt sur Netlify / Cloudflare Pages, gratuits même en privé, dossier de publication `docs`).
