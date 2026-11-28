@@ -11,7 +11,7 @@ du téléphone (PWA) et utilisable hors connexion une fois chargé.
 **Commandes du lecteur** : barre de progression avec temps écoulé et temps restant estimé, découpée par chapitre ;
 anneau de compte à rebours pendant les choix ; « Répéter la question » ; pause et commandes de l'écran verrouillé ;
 reprise automatique après une interruption (« Reprendre l'histoire »).
-**Réglages parent** : appui long (1,2 s) sur le bouton ⚙ en haut à droite. On y règle les volumes (voix, ambiance,
+**Réglages parent** : bouton ⚙ en bas à droite. On y règle les volumes (voix, ambiance,
 musique d'attente), on revient au choix précédent, on recommence le passage en cours ou l'histoire entière.
 
 - **GitHub Pages** : Settings → Pages → *Deploy from a branch* → `main` / `/docs`.
