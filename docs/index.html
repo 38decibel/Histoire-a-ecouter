@@ -81,9 +81,9 @@
   @keyframes glow { 50% { transform: scale(1.06); } }
   .twinkle { position:fixed; inset:0; pointer-events:none; z-index:-1; }
 
-  /* réglages parent : bouton discret, à ouvrir par appui long */
-  #gear { position:fixed; top:calc(env(safe-area-inset-top) + 8px); right:10px; z-index:5; width:44px; height:44px; border-radius:22px;
-          background:#ffffff1a; color:var(--txt); font-size:22px; opacity:.4; -webkit-touch-callout:none; user-select:none; }
+  /* réglages parent : bouton en bas à droite, à l'écart de la barre de progression */
+  #gear { position:fixed; bottom:calc(env(safe-area-inset-bottom) + 14px); right:14px; z-index:5; width:56px; height:56px; border-radius:28px;
+          background:#ffffff26; color:var(--txt); font-size:26px; opacity:.75; -webkit-touch-callout:none; user-select:none; }
   .ov { position:fixed; inset:0; background:#0009; display:flex; align-items:center; justify-content:center; z-index:10; padding:16px; }
   .ov[hidden] { display:none; }
   .card { background:#2b2360; border-radius:20px; padding:22px; width:min(92vw, 400px); display:flex; flex-direction:column; gap:14px; box-shadow:0 10px 30px #000a; }
@@ -138,7 +138,7 @@
   <button class="big" id="btn-again">✨ Une nouvelle aventure</button>
 </section>
 
-<button id="gear" title="Appui long : réglages parent" aria-label="Réglages parent">⚙</button>
+<button id="gear" title="Réglages parent" aria-label="Réglages parent">⚙</button>
 
 <div class="ov" id="parent" hidden>
   <div class="card">
@@ -579,11 +579,7 @@ function openParent() {
   $('#parent').hidden = false;
 }
 function closeParent() { $('#parent').hidden = true; }
-const gear = $('#gear');
-let pressT = null;
-gear.addEventListener('pointerdown', () => { pressT = setTimeout(() => { pressT = null; openParent(); }, 1200); });
-['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => gear.addEventListener(ev, () => { clearTimeout(pressT); pressT = null; }));
-gear.addEventListener('contextmenu', e => e.preventDefault());
+$('#gear').onclick = openParent;
 
 $('#btn-close').onclick = closeParent;
 $('#btn-undo').onclick = undoChoice;
