@@ -1,0 +1,77 @@
+{
+ "title": "Lumina a disparu",
+ "start": "P01",
+ "choiceTimeout": 30,
+ "scenes": {
+  "accueil": {"icon": "✨", "title": ""},
+  "arc": {"icon": "🌈", "title": "Le toboggan arc-en-ciel"},
+  "nuages": {"icon": "☁️", "title": "Les nuages barbe à papa"},
+  "glace": {"icon": "🏰", "title": "Le château de glace"},
+  "desert": {"icon": "🏜️", "title": "Le désert de sable magique"},
+  "final": {"icon": "🧚", "title": "Lumina"}
+ },
+ "chapters": [
+  {"match": "^P", "title": "Préambule"},
+  {"match": "^E1", "title": "Le toboggan"},
+  {"match": "^E2", "title": "Les nuages"},
+  {"match": "^E3", "title": "Le château"},
+  {"match": "^E4", "title": "Le désert"},
+  {"match": "^F", "title": "Lumina"}
+ ],
+ "nodes": {
+  "P01": {"scene": "accueil", "play": "P01", "next": "P02"},
+  "P02": {"play": "P02", "choice": {"question": "De quelle couleur est le sac à dos ?", "var": "couleur", "options": [
+    {"label": "Rouge", "sac": "#e53935", "value": "rouge"},
+    {"label": "Bleu", "sac": "#1e88e5", "value": "bleu"},
+    {"label": "Vert", "sac": "#43a047", "value": "vert"}], "next": "P03"}},
+  "P03": {"play": "P03-{couleur}", "next": "P04"},
+  "P04": {"play": "P04", "next": "P05"},
+  "P05": {"play": "P05", "next": "E1-01"},
+
+  "E1-01": {"scene": "arc", "play": "E1-01", "choice": {"question": "De quelle couleur veux-tu colorer le toboggan ?", "var": "toboggan", "options": [
+    {"label": "Le vert", "icon": "🟢", "value": "vert", "next": "E1-vert"},
+    {"label": "Le jaune", "icon": "🟡", "value": "jaune", "next": "E1-jaune"},
+    {"label": "Le rose", "icon": "🩷", "value": "rose", "next": "E1-rose"}]}},
+  "E1-vert": {"play": "E1-vert", "next": "E1-FIN"},
+  "E1-jaune": {"play": "E1-jaune", "next": "E1-FIN"},
+  "E1-rose": {"play": "E1-rose", "next": "E1-FIN"},
+  "E1-FIN": {"play": "E1-FIN", "star": 1, "next": "E2-01"},
+
+  "E2-01": {"scene": "nuages", "play": "E2-01", "choice": {"question": "Souffle doux ou souffle fort ?", "var": "souffle", "options": [
+    {"label": "Doux", "icon": "🌬️", "value": "doux", "next": "E2-doux"},
+    {"label": "Fort", "icon": "💨", "value": "fort", "next": "E2-fort"}]}},
+  "E2-doux": {"play": "E2-doux", "next": "E2-FIN"},
+  "E2-fort": {"play": "E2-fort", "next": "E2-FIN"},
+  "E2-FIN": {"play": "E2-FIN", "star": 2, "next": "E3-01"},
+
+  "E3-01": {"scene": "glace", "play": "E3-01", "choice": {"question": "Qui a vu Lumina partir vers le désert ?", "var": "temoin", "options": [
+    {"label": "Perlette", "icon": "🦄", "value": "perlette", "next": "E3-perlette"},
+    {"label": "Violette", "icon": "🦄", "value": "violette", "next": "E3-violette"},
+    {"label": "Le flocon", "icon": "❄️", "value": "flocon", "next": "E3-flocon"}]}},
+  "E3-perlette": {"play": "E3-perlette", "next": "E3-FIN"},
+  "E3-violette": {"play": "E3-violette", "next": "E3-FIN"},
+  "E3-flocon": {"play": "E3-flocon", "next": "E3-FIN"},
+  "E3-FIN": {"play": "E3-FIN", "next": "E4-01"},
+
+  "E4-01": {"scene": "desert", "play": "E4-01", "choice": {"question": "Qui va te guider dans le désert ?", "var": "guide", "options": [
+    {"label": "Le chameau", "icon": "🐪", "value": "chameau", "next": "E4-chameau"},
+    {"label": "Le lézard doré", "icon": "🦎", "value": "lezard", "next": "E4-lezard"},
+    {"label": "Le renard des sables", "icon": "🦊", "value": "renard", "next": "E4-renard"}]}},
+  "E4-chameau": {"play": "E4-chameau", "next": "E4-FIN"},
+  "E4-lezard": {"play": "E4-lezard", "next": "E4-FIN"},
+  "E4-renard": {"play": "E4-renard", "next": "E4-FIN"},
+  "E4-FIN": {"play": "E4-FIN", "star": 3, "next": "F-01"},
+
+  "F-01": {"scene": "final", "play": "F-01", "choice": {"question": "Qu'est-ce qui te fait le plus briller ?", "var": "secret", "options": [
+    {"label": "Ton sourire", "icon": "😊", "value": "sourire", "next": "F-SECRET-sourire"},
+    {"label": "Tes ailes", "icon": "🪽", "value": "ailes", "next": "F-SECRET-ailes"},
+    {"label": "Ta gentillesse", "icon": "💛", "value": "gentillesse", "next": "F-SECRET-gentillesse"}]}},
+  "F-SECRET-sourire": {"play": "F-SECRET-sourire", "next": "F-02"},
+  "F-SECRET-ailes": {"play": "F-SECRET-ailes", "next": "F-02"},
+  "F-SECRET-gentillesse": {"play": "F-SECRET-gentillesse", "next": "F-02"},
+  "F-02": {"play": "F-02", "next": "F-R"},
+  "F-R": {"random": [{"recompense": "compagnon-zigzag"}, {"recompense": "compagnon-perlette"}, {"recompense": "compagnon-bonbonnet"}, {"recompense": "voeu"}, {"recompense": "reve"}],
+    "play": "F-R-{recompense}", "next": "F-FIN"},
+  "F-FIN": {"play": "F-FIN", "end": true}
+ }
+}

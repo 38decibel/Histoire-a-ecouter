@@ -1,6 +1,10 @@
-# L'histoire à écouter — « Les trois étoiles de la fée Lumina »
+# L'histoire à écouter — deux histoires avec Lumina
 
-Livre audio interactif pour enfants de 3 à 6 ans (~12 min). L'enfant est le héros ou l'héroïne : au son du carillon,
+Livre audio interactif pour enfants de 3 à 6 ans. Au menu de l'application, on choisit l'histoire :
+- **Les trois étoiles de la fée Lumina** (~12 min) : forêt, rivière, colline ;
+- **Lumina a disparu** (~10 min) : toboggan arc-en-ciel, nuages barbe à papa, château de glace, désert de sable magique.
+
+L'enfant est le héros ou l'héroïne : au son du carillon,
 il dit sa réponse à voix haute et le parent touche le bouton correspondant sur le téléphone.
 Chaque choix ouvre une vraie scène différente (lapin ou hérisson, lutin musicien, mare aux canards, loutre joueuse, libellule perdue, grotte des lucioles, vieux hibou…) : 84 clips, ~12 min par écoute.
 
@@ -22,7 +26,11 @@ musique d'attente), on revient au choix précédent, on recommence le passage en
 ## Organisation
 | Chemin | Rôle |
 |---|---|
-| `source/histoire.txt` | Texte de tous les clips, avec les balises de bruitages, pauses et ambiances |
+| `docs/index.html` | Le lecteur, avec le menu de choix des histoires |
+| `docs/histoires.json` | La liste des histoires proposées (titre, durée, dossier) |
+| `source/histoire.txt` | Texte de l'histoire « Les trois étoiles » : clips, bruitages, pauses, ambiances |
+| `source/lumina-disparue.txt` | Texte de l'histoire « Lumina a disparu » (même format) |
+| `docs/lumina-disparue/` | Scénario, `clips.json` et clips MP3 de « Lumina a disparu » |
 | `docs/scenario.json` | L'arbre de l'histoire : choix, tirages au sort, variables (couleur du sac, animal…), étoiles, délai de réponse (`choiceTimeout`, 30 s : ensuite le hasard choisit) |
 | `docs/index.html` | Le lecteur (Web Audio : voix + ambiance en boucle + musique d'attente pendant les choix) |
 | `docs/audio/clips/` | Les 84 clips MP3 générés (voix + bruitages mixés) |
@@ -34,7 +42,8 @@ musique d'attente), on revient au choix précédent, on recommence le passage en
 ## Modifier l'histoire
 1. Corriger le texte dans `source/histoire.txt` (et si besoin les choix dans `docs/scenario.json`).
 2. Régénérer : `pip install edge-tts numpy scipy` (+ ffmpeg), puis
-   `python3 tools/build_sfx.py` (une fois) et `python3 tools/gen_clips.py` (ou `gen_clips.py P01 E1-A` pour quelques clips).
+   `python3 tools/build_sfx.py` (une fois ; attention, il régénère aussi les ambiances communes) et
+   `python3 tools/gen_clips.py --histoire trois-etoiles` ou `--histoire lumina-disparue` (ou `... P01 E1-A` pour quelques clips).
 3. Vérifier la prononciation : `pip install faster-whisper` puis `python3 tools/check_fr.py` (Whisper retranscrit chaque passage et signale ceux qui ne correspondent pas au texte : mot lu à l'anglaise, à l'espagnole…).
 4. Changer `CACHE` dans `docs/sw.js` (`lumina-v2`…) pour que les téléphones rechargent les nouveaux sons.
 
