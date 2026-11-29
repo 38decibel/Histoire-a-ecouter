@@ -2,6 +2,21 @@
  "title": "Les trois étoiles de la fée Lumina",
  "start": "P01",
  "choiceTimeout": 30,
+  "scenes": {
+  "accueil": {"icon": "✨", "title": ""},
+  "foret": {"icon": "🌳", "title": "La forêt enchantée"},
+  "riviere": {"icon": "🦆", "title": "La rivière"},
+  "nuit": {"icon": "🌕", "title": "La colline de la nuit"},
+  "grotte": {"icon": "✨", "title": "La grotte des lucioles"},
+  "final": {"icon": "🧚", "title": "Lumina"}
+ },
+ "chapters": [
+  {"match": "^P", "title": "Préambule"},
+  {"match": "^E1", "title": "Forêt"},
+  {"match": "^E2", "title": "Rivière"},
+  {"match": "^E3", "title": "Colline"},
+  {"match": "^F", "title": "Final"}
+ ],
  "nodes": {
   "P01": {"scene": "accueil", "play": "P01", "next": "P02"},
   "P02": {"play": "P02", "choice": {"question": "De quelle couleur est le sac à dos ?", "var": "couleur", "options": [

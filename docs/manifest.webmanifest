@@ -1,6 +1,6 @@
 {
-  "name": "Les trois étoiles de la fée Lumina",
-  "short_name": "Lumina",
+  "name": "L'histoire à écouter",
+  "short_name": "Histoires",
   "description": "Une histoire à écouter dont l'enfant est le héros.",
   "start_url": "./",
   "scope": "./",

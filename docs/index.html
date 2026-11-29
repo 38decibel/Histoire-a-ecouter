@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Les trois étoiles de la fée Lumina</title>
+<title>L'histoire à écouter</title>
 <meta name="theme-color" content="#1b1640">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -22,6 +22,17 @@
   body.s-nuit    { background: linear-gradient(#0d1033, #24205a 70%, #1c3a2a); }
   body.s-grotte  { background: radial-gradient(circle at 50% 40%, #3a3550, #0d0b14 75%); }
   body.s-final   { background: radial-gradient(circle at 50% 25%, #5b3e9e, #120e33 75%); }
+  body.s-arc     { background: linear-gradient(#5b2c83, #2a5d9e 55%, #1f6f5c); }
+  body.s-nuages  { background: linear-gradient(#7d5aa6, #b06aa0 60%, #5a4bb0); }
+  body.s-glace   { background: linear-gradient(#2f6fa3, #16375e 70%); }
+  body.s-desert  { background: radial-gradient(circle at 50% 20%, #5a3b12, #1f1406 75%); }
+  .stories { display:flex; flex-direction:column; gap:14px; width:100%; max-width:440px; }
+  .story { background:#fffdf5; color:#2b2340; border-radius:24px; padding:16px 20px; text-align:left; display:flex; flex-direction:column; gap:4px;
+           box-shadow:0 6px 0 #0003, 0 10px 18px #0004; }
+  .story:active { transform:translateY(4px); }
+  .story .st-t { font-size:21px; font-weight:800; }
+  .story .st-d { font-size:15px; opacity:.9; line-height:1.35; }
+  .story .st-m { font-size:14px; color:#7a5a00; font-weight:700; }
   .screen { display:none; flex:1; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:18px; }
   .screen.on { display:flex; }
   h1 { font-size: clamp(26px, 7vw, 40px); margin:0; text-shadow:0 2px 8px #0008; line-height:1.15; }
@@ -102,15 +113,22 @@
   <div class="pbar" id="pbar"><i id="p-fill"></i></div>
 </div>
 
-<section class="screen on" id="s-start">
+<section class="screen on" id="s-menu">
+  <div class="moon">📖</div>
+  <h1>Quelle histoire<br>veux-tu écouter ?</h1>
+  <div class="stories" id="stories"></div>
+</section>
+
+<section class="screen" id="s-start">
   <div class="moon">⭐</div>
-  <h1>Les trois étoiles<br>de la fée Lumina</h1>
+  <h1 id="story-title"></h1>
   <p class="note">Une histoire à écouter dont l'enfant est le héros ou l'héroïne.<br>
     Au son du carillon, l'enfant dit sa réponse à voix haute&nbsp;: <b>vous touchez le bouton</b> correspondant.</p>
   <div id="loading"><i></i></div>
   <button class="big" id="btn-start" disabled>Chargement…</button>
   <button class="big" id="btn-resume" hidden disabled>▶ Reprendre l'histoire</button>
-  <p class="hint">≈ 12 minutes · mettez le son 🔊</p>
+  <button class="small" id="btn-menu">📖 Autres histoires</button>
+  <p class="hint"><span id="duree"></span> · mettez le son 🔊</p>
 </section>
 
 <section class="screen" id="s-play">
@@ -136,6 +154,7 @@
   <h1>Bonne nuit…</h1>
   <p class="note">L'aventure ne sera jamais tout à fait la même :<br>la prochaine fois, d'autres surprises attendent !</p>
   <button class="big" id="btn-again">✨ Une nouvelle aventure</button>
+  <button class="small" id="btn-menu-end">📖 Une autre histoire</button>
 </section>
 
 <button id="gear" title="Réglages parent" aria-label="Réglages parent">⚙</button>
@@ -157,17 +176,12 @@
 
 <script>
 'use strict';
-const SCENES = {
-  accueil: { icon: '✨', title: '' },
-  foret:   { icon: '🌳', title: 'La forêt enchantée' },
-  riviere: { icon: '🦆', title: 'La rivière' },
-  nuit:    { icon: '🌕', title: 'La colline de la nuit' },
-  grotte:  { icon: '✨', title: 'La grotte des lucioles' },
-  final:   { icon: '🧚', title: 'Lumina' },
-};
-const CHAP = ['Préambule', 'Forêt', 'Rivière', 'Colline', 'Final'];
-const chapOf = id => /^P/.test(id) ? 0 : /^E1/.test(id) ? 1 : /^E2/.test(id) ? 2 : /^E3/.test(id) ? 3 : 4;
-const SAVE_KEY = 'lumina-save';
+let SCENES = {};            // fournies par le scénario de l'histoire choisie
+let SAVE_KEY = 'lumina-save';
+let BASE = '';              // dossier de l'histoire ('' ou 'lumina-disparue/')
+const chapOf = id => { const i = SC.chapters.findIndex(c => new RegExp(c.match).test(id)); return i < 0 ? SC.chapters.length - 1 : i; };
+const clipPath = id => BASE + 'audio/clips/' + id + '.mp3';
+const ambPath = a => 'audio/amb/' + a + '.mp3';   // ambiances communes à toutes les histoires
 const $ = s => document.querySelector(s);
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -190,16 +204,18 @@ silent.loop = true;
 
 // ---------- chargement ----------
 async function boot() {
-  [SC, META] = await Promise.all([fetch('scenario.json').then(r => r.json()), fetch('clips.json').then(r => r.json())]);
+  [SC, META] = await Promise.all([fetch(BASE + 'scenario.json').then(r => r.json()), fetch(BASE + 'clips.json').then(r => r.json())]);
+  SCENES = SC.scenes;
+  $('#story-title').textContent = SC.title; document.title = SC.title;
   for (const n of Object.values(SC.nodes)) if (n.play && !n.play.includes('{')) plainPlays.add(n.play);
-  const acc = [0, 0, 0, 0, 0];
+  const acc = SC.chapters.map(() => 0);
   distribute(SC.start, 1, acc);
   TOTAL0 = acc.reduce((a, b) => a + b, 0);
   buildBar(acc);
   if (load()) $('#btn-resume').hidden = false;
 
-  const files = Object.keys(META).map(id => 'audio/clips/' + id + '.mp3')
-    .concat(['accueil', 'foret', 'riviere', 'soir', 'nuit', 'grotte', 'feerique', 'berceuse', 'attente'].map(a => 'audio/amb/' + a + '.mp3'));
+  const files = Object.keys(META).map(clipPath)
+    .concat(['accueil', 'foret', 'riviere', 'soir', 'nuit', 'grotte', 'feerique', 'berceuse', 'attente'].map(ambPath));
   let done = 0;
   const bar = $('#loading i');
   // on charge d'abord le début, puis le reste en parallèle par petits paquets
@@ -212,7 +228,7 @@ async function boot() {
         catch (e) { await new Promise(r => setTimeout(r, 800)); }
       }
       done++; bar.style.width = (100 * done / files.length) + '%';
-      if (raw['audio/clips/P01.mp3'] && raw['audio/amb/accueil.mp3'] && raw['audio/clips/P02.mp3']) enableStart();
+      if (raw[clipPath('P01')] && raw[ambPath('accueil')] && raw[clipPath('P02')]) enableStart();
     }
   }
   await Promise.all([worker(), worker(), worker(), worker()]);
@@ -268,6 +284,7 @@ function distribute(id, p, acc) {
 }
 function buildBar(acc) {
   const pb = $('#pbar'); let cum = 0;
+  pb.querySelectorAll('b').forEach(e => e.remove());
   acc.forEach((v, i) => {
     cum += 100 * v / TOTAL0;
     if (i < acc.length - 1) { const b = document.createElement('b'); b.style.left = cum + '%'; pb.appendChild(b); }
@@ -305,7 +322,7 @@ async function setAmb(name) {
   const old = amb; amb = { name, src: null, gain: null };
   fadeOut(old.gain, old.src, 2.5);
   if (!name || name === 'stop') return;
-  const buf = await buffer('audio/amb/' + name + '.mp3');
+  const buf = await buffer(ambPath(name));
   if (amb.name !== name) return;
   const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
   const g = ctx.createGain(); g.gain.value = 0; src.connect(g); g.connect(ambBus);
@@ -313,7 +330,7 @@ async function setAmb(name) {
   amb.src = src; amb.gain = g;
 }
 async function startWait() {
-  const buf = await buffer('audio/amb/attente.mp3');
+  const buf = await buffer(ambPath('attente'));
   stopWait();
   const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
   const g = ctx.createGain(); g.gain.value = 0; src.connect(g); g.connect(waitBus);
@@ -325,7 +342,7 @@ function stopWait() { if (wait.src) fadeOut(wait.gain, wait.src, 0.6); wait = { 
 function playClip(id) {
   const g = gen;
   return new Promise(async resolve => {
-    const buf = await buffer('audio/clips/' + id + '.mp3');
+    const buf = await buffer(clipPath(id));
     if (g !== gen) return; // arrêté entre-temps
     const src = ctx.createBufferSource(); src.buffer = buf; src.connect(voiceBus);
     voiceSrc = src;
@@ -361,7 +378,7 @@ function tick() {
   $('#p-fill').style.width = (tot ? 100 * el / tot : 0) + '%';
   $('#t-el').textContent = fmt(el);
   $('#t-rem').textContent = '≈ ' + fmt(rem) + ' restant';
-  $('#p-chap').textContent = curId ? CHAP[chapOf(curId)] : '';
+  $('#p-chap').textContent = curId ? SC.chapters[chapOf(curId)].title : '';
   try {
     if (tot > 0 && navigator.mediaSession?.setPositionState)
       navigator.mediaSession.setPositionState({ duration: tot, position: clamp(el, 0, tot), playbackRate: 1 });
@@ -500,6 +517,33 @@ function finish() {
   releaseWake();
 }
 
+// ---------- choix de l'histoire ----------
+async function loadMenu() {
+  const list = await fetch('histoires.json').then(r => r.json());
+  const box = $('#stories'); box.innerHTML = '';
+  list.forEach(h => {
+    const b = document.createElement('button'); b.className = 'story';
+    b.innerHTML = `<span class="st-t"></span><span class="st-d"></span><span class="st-m"></span>`;
+    b.querySelector('.st-t').textContent = h.titre;
+    b.querySelector('.st-d').textContent = h.resume;
+    b.querySelector('.st-m').textContent = h.duree;
+    b.onclick = () => chooseStory(h);
+    box.appendChild(b);
+  });
+  show('s-menu');
+}
+async function chooseStory(h) {
+  stopAll(); setAmb(null);
+  BASE = h.base; SAVE_KEY = 'lumina-save-' + h.id;
+  plainPlays.clear(); dMemo.clear(); rMemo.clear(); hist = [];
+  $('#btn-start').disabled = true; $('#btn-start').textContent = 'Chargement…';
+  $('#btn-resume').hidden = true; $('#btn-resume').disabled = true;
+  $('#loading').style.visibility = 'visible'; $('#loading i').style.width = '0';
+  $('#duree').textContent = h.duree;
+  show('s-start');
+  await boot();
+}
+
 // ---------- démarrage, arrêt, retour ----------
 async function start(resume = false) {
   if (!ctx) initAudio();
@@ -592,6 +636,8 @@ $('#vol-wait').oninput = e => { if (waitBus) waitBus.gain.value = +e.target.valu
 $('#btn-start').onclick = () => start(false);
 $('#btn-resume').onclick = () => start(true);
 $('#btn-again').onclick = () => start(false);
+$('#btn-menu').onclick = () => { stopAll(); setAmb(null); show('s-menu'); };
+$('#btn-menu-end').onclick = () => { stopAll(); setAmb(null); show('s-menu'); };
 $('#btn-restart').onclick = () => { if (confirmRestart()) { closeParent(); start(false); } };
 function confirmRestart() { const b = $('#btn-restart'); if (b.dataset.armed) { delete b.dataset.armed; b.textContent = '⟲ Recommencer l\'histoire'; return true; }
   b.dataset.armed = 1; b.textContent = 'Toucher encore pour recommencer'; setTimeout(() => { delete b.dataset.armed; b.textContent = '⟲ Recommencer l\'histoire'; }, 3000); return false; }
@@ -613,7 +659,7 @@ $('#btn-replay').onclick = () => {
 })();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-boot();
+loadMenu();
 </script>
 </body>
 </html>

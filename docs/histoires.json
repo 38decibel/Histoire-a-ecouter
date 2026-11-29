@@ -1,0 +1,6 @@
+[
+ {"id": "trois-etoiles", "titre": "Les trois étoiles de la fée Lumina", "base": "", "duree": "≈ 12 minutes",
+  "resume": "Retrouve les trois étoiles de Lumina dans la forêt, la rivière et la colline."},
+ {"id": "lumina-disparue", "titre": "Lumina a disparu", "base": "lumina-disparue/", "duree": "≈ 10 minutes",
+  "resume": "Lumina a disparu. Traverse le toboggan, les nuages, le château de glace et le désert pour la retrouver."}
+]

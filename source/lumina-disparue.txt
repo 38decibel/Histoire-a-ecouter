@@ -1,0 +1,220 @@
+# Lumina a disparu — texte source des clips audio (v2)
+#
+# Syntaxe (identique à histoire.txt) :
+#   === ID            début d'un clip (le nom du fichier MP3 sera ID.mp3)
+#   @amb nom          ambiance en boucle lancée par l'appli au début du clip (stop = arrêt en fondu)
+#   L: texte          ligne dite par Lumina (sinon : narrateur)
+#   {bruitage}        bruitage inséré à cet endroit
+#   {pause} {pause 5} silence de 2 s (ou du nombre de secondes indiqué)
+#   {@amb nom}        changement d'ambiance au milieu du clip
+#   Chaque ligne = un paragraphe.
+#
+# Principe : le parent manipule le téléphone. L'enfant répond à voix haute ou par un geste,
+# le parent touche la réponse. 30 s pour répondre, puis choix au hasard (choiceTimeout).
+#
+# Décors : 1 toboggan arc-en-ciel · 2 nuages barbe à papa · 3 château de glace · 4 désert de sable magique
+#
+# Étoiles de Lumina (ses morceaux de lumière perdus en chemin) :
+#   A : donnée par Zigzag au toboggan, sert de laissez-passer au gardien des nuages
+#   B : donnée par Bonbonnet, ouvre la porte gelée du château
+#   C : trouvée dans le sable du désert, éclaire l'oasis cachée où dort Lumina
+#
+# Carte des choix (à reporter dans docs/scenario.json) :
+#   P02    couleur du sac                 rouge / bleu / vert            -> P03-couleur
+#   E1-01  couleur du toboggan            vert / jaune / rose            -> E1-couleur -> E1-FIN (étoile A)
+#   E2-01  souffle sur le nuage           doux / fort                    -> E2-souffle -> E2-FIN (étoile B)
+#   E3-01  qui a vu Lumina passer         Perlette / Violette / flocon   -> E3-réponse -> E3-FIN
+#   E4-01  guide dans le désert           chameau / lézard / renard      -> E4-guide -> E4-FIN (étoile C)
+#   F-01   qu'est-ce qui te rend brillant sourire / ailes / gentillesse  -> F-SECRET
+#   F-R    récompense                     tirage au sort parmi 3
+
+=== P01
+@amb accueil
+Bonsoir à toi ! Je suis désolé de t'appeler, mais j'ai une très mauvaise nouvelle.
+Cette nuit, Lumina, la fée des rêves, a disparu !
+Les étoiles sont toujours là, tout en haut du ciel. Mais sans Lumina, elles ne peuvent plus envoyer de rêves aux enfants. Et si personne ne la retrouve, ce soir, aucun enfant ne fera de rêve…
+Alors je te demande ton aide. Tu veux bien ?
+Pour répondre, c'est très simple. Quand tu entends ce petit bruit-là…
+{carillon}
+… c'est que c'est à toi de répondre ! Tu dis ta réponse bien fort à papa ou maman, et papa ou maman la montre sur le téléphone. Et l'histoire continue.
+Et tu sais quoi ? Il n'y a pas de mauvaise réponse. Toutes les réponses mènent à l'aventure !
+
+=== P02
+Alors, on fait un petit essai ensemble ? {pause 1.5} Pour partir à l'aventure, il te faut un sac à dos magique. {scintillement} De quelle couleur est-il ? Rouge ? Bleu ? Ou vert ?
+Dis ta couleur à papa ou maman !
+{carillon}
+
+=== P03-rouge
+{ding} Tu as choisi un sac rouge, comme une fraise bien mûre. Quel joli sac !
+
+=== P03-bleu
+{ding} Tu as choisi un sac bleu, comme le ciel quand il fait beau. Quel joli sac !
+
+=== P03-vert
+{ding} Tu as choisi un sac vert, comme une petite grenouille. Quel joli sac !
+
+=== P04
+Bravo, tu as compris le jeu ! Mets ton sac sur ton dos… {zip} voilà.
+{@amb stop}
+Maintenant, chut… {pause} Écoute bien… {voix_lointaine} Tu entends ? Quelqu'un arrive à toute vitesse…
+
+=== P05
+{vent}
+« Ouf, je t'ai trouvé ! » Une petite étoile filante fonce vers toi en faisant des zigzags. C'est Zigzag !
+« Des morceaux de lumière se sont perdus en chemin, des petites étoiles tombées du ciel. Si on les retrouve, tout ira mieux. Viens, accroche-toi ! »
+{envol}
+Et vous filez tous les deux dans la nuit, jusqu'à un grand toboggan arc-en-ciel.
+
+=== E1-01
+@amb feerique
+Zigzag te dépose tout en haut d'un toboggan arc-en-ciel. Mais… il est tout pâle. Ses couleurs se sont éteintes, comme si elles dormaient.
+« Pour le réveiller, il faut lui rendre une couleur, dit Zigzag. Mais c'est toi qui choisis ! »
+Quelle couleur veux-tu lui redonner ? Le vert ? Le jaune ? Ou le rose ?
+{carillon}
+
+=== E1-vert
+Tu as choisi le vert ! {tintements_cristallins} Le toboggan se met à briller comme une feuille au soleil. Tu glisses, tout doucement, puis de plus en plus vite.
+{zip} Tu atterris sur un gros nuage moelleux : c'est un nuage barbe à papa !
+
+=== E1-jaune
+Tu as choisi le jaune ! Le toboggan devient doré, comme un rayon de soleil. Tu glisses, tu tournes, tu ris ! {rire}
+Tu atterris tout doux sur un gros nuage moelleux, un nuage barbe à papa !
+
+=== E1-rose
+Tu as choisi le rose ! Le toboggan sent bon la barbe à papa. Tu glisses en riant, tu fais trois tours sur toi-même {rire} et tu atterris sur un nuage barbe à papa !
+
+=== E1-FIN
+« Bien joué ! » dit Zigzag, qui te rejoint en un éclair. « Tiens, prends cette petite étoile. C'est un morceau de la lumière de Lumina, et c'est un laissez-passer : elle ouvre le chemin là où personne ne passe. »
+{jingle_etoile} Tu la ranges tout au fond de ton sac à dos magique.
+
+=== E2-01
+@amb feerique
+Devant toi, un immense nuage barbe à papa bouche tout le chemin. Il est si gros et si doux qu'on aurait envie de le manger !
+Sur le nuage, un petit monsieur tout rond fait la sieste. C'est Bonbonnet, le gardien des nuages. Il ouvre un œil.
+« Qui vient troubler ma sieste ? Pour passer, il faut souffler sur mon nuage, pour le faire un peu s'envoler… Mais attention ! Souffle doux, ou souffle fort ? »
+{carillon}
+
+=== E2-doux
+Tu souffles tout doucement… {vent} Le nuage se laisse caresser et s'étire en un long pont de barbe à papa. C'est tout doux, tout sucré !
+Bonbonnet bâille : « Joli souffle, bien dosé ! »
+
+=== E2-fort
+Tu souffles très fort… {vent} Le nuage s'envole en petits morceaux de barbe à papa, qui tourbillonnent autour de vous. {pop}
+Bonbonnet éclate de rire, la tête couverte de sucre filé ! {rire} « Ah ! Ça, c'est un coup de vent ! »
+
+=== E2-FIN
+« Bon, bon, dit Bonbonnet en se redressant. Pour passer, il faut un laissez-passer. Montre-moi ton étoile ! »
+Tu lui montres l'étoile de Zigzag. {scintillement} Le pont s'illumine d'un coup, et tu passes de l'autre côté.
+« Lumina est passée par ici, dit Bonbonnet. Sa lumière était si faible que je l'ai à peine vue. Elle est partie vers le château de glace, au loin. Et tiens, prends cette étoile : elle ouvre les portes gelées. »
+{jingle_etoile} Tu la ranges à côté de la première.
+
+=== E3-01
+@amb feerique
+Au bout du pont de barbe à papa, un château brille de mille glaçons. Ses tours scintillent comme du cristal. Mais la grande porte est gelée, et elle ne s'ouvre pas.
+{tintements_cristallins} Tu poses l'étoile de Bonbonnet sur la serrure de glace. {grincement} La porte s'ouvre doucement, et deux licornes sortent en trottinant : Perlette, à la crinière rose, et Violette, à la crinière bleue.
+Elles sont si bavardes qu'elles finissent les phrases l'une de l'autre !
+« Lumina ? Oh oui, je l'ai vue ! dit Perlette. Elle était si pâle, on aurait dit une bougie qui s'éteint… »
+« Ça, c'est vrai ! dit Violette. Mais elle ne m'a rien dit… »
+Alors, qui a vu Lumina partir vers le désert ? Perlette ? Violette ? Ou le petit flocon de neige qui danse sur ton manteau ?
+{carillon}
+
+=== E3-perlette
+Tu as choisi Perlette ! « Lumina a traversé le château en courant, dit Perlette, et elle a crié : "Je dois aller voir le désert de sable magique !" »
+Violette tape du sabot, toute contente. « Tu vois ? Elle est partie vers le désert ! »
+
+=== E3-violette
+Tu as choisi Violette ! « Lumina s'est arrêtée près de la fontaine gelée, dit Violette, et elle a regardé le désert au loin. »
+Perlette hoche la tête. « C'est bien ça ! Elle se dirigeait vers le désert. »
+
+=== E3-flocon
+Tu as choisi le flocon ! {tintement} Il tourbillonne devant toi et se pose sur ton nez. « Lumina est partie vers le désert de sable magique ! » souffle-t-il, avant de fondre doucement.
+Les deux licornes s'écrient : « Le flocon a raison ! »
+
+=== E3-FIN
+Perlette et Violette te font un petit coup de corne chacune, avec un sourire.
+« Va vite, dit Violette. Le désert est de l'autre côté des dunes. Et fais attention, la nuit y est déjà tombée… »
+
+=== E4-01
+@amb nuit
+Te voilà au pied d'un désert immense. Le sable est doré, et les dunes ressemblent à de grosses vagues figées. Le vent efface les traces de pas dès qu'on les fait.
+Il fait nuit, et tout est très sombre. On n'y voit presque rien.
+« Ouh… ça ne sent pas bon, dit Zigzag. Je ne vois presque rien ! »
+Mais des petits bruits s'élèvent des dunes. Qui va te guider ? Le chameau ? Le lézard doré ? Ou le renard des sables ?
+{carillon}
+
+=== E4-chameau
+Tu as choisi le chameau ! Il te fait monter sur son dos, et il avance d'un pas lent et sûr. {pas_herbe} « Accroche-toi bien, on passe la plus haute dune ! » Et tu vois, au loin, une petite lueur qui brille.
+
+=== E4-lezard
+Tu as choisi le lézard doré ! Il a une peau qui scintille comme du sable au soleil. « Suis-moi, petit ami ! » Il court sur les dunes, et ses écailles brillent dans le noir, pour te montrer le chemin.
+
+=== E4-renard
+Tu as choisi le renard des sables ! Il a de grandes oreilles et des yeux malins. « Suis-moi, mais ne traîne pas ! » Il bondit de dune en dune, et toi, tu le suis dans le noir, sans jamais te perdre.
+
+=== E4-FIN
+Au bout du chemin, sous une grande dune, tu découvres une oasis cachée. Il y a des palmiers qui dorment et un petit lac tout calme.
+Mais l'oasis est plongée dans le noir. Pas une seule lumière…
+{pause}
+Sous le sable, tu trouves une troisième étoile, toute poussiéreuse. {jingle_etoile} Tu la sors de ta poche, et elle éclaire l'oasis, peu à peu, de sa lumière douce.
+Et là, au pied d'un palmier, sous une couverture de brume… quelque chose bouge.
+
+=== F-01
+@amb feerique
+C'est Lumina ! Elle est toute petite, pâle, recroquevillée sous la brume. Ses ailes ne brillent plus du tout.
+L: Oh… Tu m'as retrouvée. Je suis si fatigué que je n'arrive plus à briller. Je croyais que personne n'arriverait à me voir.
+Tu t'approches doucement et tu lui dis que tu la vois très bien.
+{pause 2}
+L: Alors dis-moi… Qu'est-ce qui te fait le plus briller, quand tu penses à moi ? Ton sourire ? Tes ailes ? Ou ta gentillesse ?
+{carillon}
+
+=== F-SECRET-sourire
+L: Ton sourire… Oui, c'est vrai, il y a de la lumière dedans, comme une petite étoile. {scintillement}
+
+=== F-SECRET-ailes
+L: Mes ailes… Tu as raison, elles brillent comme des bulles de savon quand quelqu'un les regarde avec douceur. {scintillement}
+
+=== F-SECRET-gentillesse
+L: La gentillesse… C'est la plus belle des lumières. Et tu en as donné beaucoup aujourd'hui ! {scintillement}
+
+=== F-02
+L: Merci… Tu vois ? Mes morceaux de lumière te suivent depuis le début, et ils reviennent vers moi.
+Tu ouvres ton sac à dos magique… {zip} et les trois étoiles s'envolent très haut, jusque tout là-haut, dans le ciel.
+{envol} Lumina se remet à briller, et le ciel se rallume ! {jingle_etoile} Partout, les étoiles se remettent à briller.
+L: Grâce à toi, cette nuit, tous les enfants vont faire de jolis rêves. Et toi… tu mérites une récompense.
+
+=== F-R-compagnon-zigzag
+L: Et puis… quelqu'un voudrait te dire bonne nuit.
+{vent} C'est Zigzag ! Il fait des petits zigzags joyeux autour de ta tête.
+L: Pour cette nuit, il sera ton compagnon de rêve. Quand tu fermeras les yeux, il viendra te faire une course dans les nuages.
+Zigzag te fait un bisou tout léger, et une étincelle chatouille ton nez. {scintillement}
+
+=== F-R-compagnon-perlette
+L: Et puis… quelqu'un voudrait te dire bonne nuit.
+{tintement} C'est Perlette, la licorne bavarde ! Elle ne s'arrête jamais de parler, même pour te dire au revoir.
+L: Pour cette nuit, elle sera ta compagne de rêve. Quand tu fermeras les yeux, elle t'emmènera galoper sur les toits du château de glace.
+Perlette te fait un gros câlin, tout doux, avec sa crinière qui sent bon la fleur.
+
+=== F-R-compagnon-bonbonnet
+L: Et puis… quelqu'un voudrait te dire bonne nuit.
+{rire} C'est Bonbonnet, le gardien des nuages ! Il a encore du sucre filé dans la barbe.
+L: Pour cette nuit, il sera ton compagnon de rêve. Quand tu fermeras les yeux, il te fera un pont de barbe à papa pour traverser les rêves.
+Bonbonnet te fait un gros câlin tout moelleux, et tu sens le sucre partout ! {rire}
+
+=== F-R-voeu
+L: Et puis… je t'offre un vœu, rien qu'à toi. Ferme les yeux… pense très fort à quelque chose qui te rend heureux ou heureuse… et dis-le tout bas à papa ou maman.
+{pause 5}
+{scintillement}
+L: C'est fait ! J'ai rangé ton vœu dans une petite étoile, tout là-haut. Cette nuit, elle va le garder bien au chaud, et veiller dessus.
+
+=== F-R-reve
+L: Et puis… cette nuit, je vais t'envoyer un rêve spécial. Un rêve où tu voles au-dessus du désert magique, avec tous les amis que tu as rencontrés aujourd'hui. Tu verras le toboggan qui brille, les nuages qui sentent bon, et toutes les étoiles du ciel qui te font coucou.
+
+=== F-FIN
+@amb berceuse
+L: Maintenant, c'est l'heure de dormir. Merci pour ton aide… Bonne nuit !
+{fee_depart} Et Lumina s'envole, tout doucement, vers les étoiles.
+Ce soir, le personnage principal de cette histoire… c'était toi.
+Pose ta tête sur l'oreiller… ferme les yeux… respire tout doucement…
+Et si un jour tu as envie de revenir au pays enchanté, Lumina sera là. Et tu sais quoi ? L'aventure ne sera jamais tout à fait la même…
+Bonne nuit…
+{jingle_etoile_doux}

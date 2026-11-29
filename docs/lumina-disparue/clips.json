@@ -1,0 +1,192 @@
+{
+ "P01": {
+  "dur": 46.5,
+  "amb": "accueil",
+  "ambAt": []
+ },
+ "P02": {
+  "dur": 18.2,
+  "amb": null,
+  "ambAt": []
+ },
+ "P03-rouge": {
+  "dur": 6.2,
+  "amb": null,
+  "ambAt": []
+ },
+ "P03-bleu": {
+  "dur": 6.4,
+  "amb": null,
+  "ambAt": []
+ },
+ "P03-vert": {
+  "dur": 6.3,
+  "amb": null,
+  "ambAt": []
+ },
+ "P04": {
+  "dur": 16.4,
+  "amb": null,
+  "ambAt": [
+   {
+    "at": 5.66,
+    "amb": "stop"
+   }
+  ]
+ },
+ "P05": {
+  "dur": 26.1,
+  "amb": null,
+  "ambAt": []
+ },
+ "E1-01": {
+  "dur": 23.2,
+  "amb": "feerique",
+  "ambAt": []
+ },
+ "E1-vert": {
+  "dur": 14.3,
+  "amb": null,
+  "ambAt": []
+ },
+ "E1-jaune": {
+  "dur": 13.6,
+  "amb": null,
+  "ambAt": []
+ },
+ "E1-rose": {
+  "dur": 10.6,
+  "amb": null,
+  "ambAt": []
+ },
+ "E1-FIN": {
+  "dur": 17.9,
+  "amb": null,
+  "ambAt": []
+ },
+ "E2-01": {
+  "dur": 28.5,
+  "amb": "feerique",
+  "ambAt": []
+ },
+ "E2-doux": {
+  "dur": 12.5,
+  "amb": null,
+  "ambAt": []
+ },
+ "E2-fort": {
+  "dur": 15.3,
+  "amb": null,
+  "ambAt": []
+ },
+ "E2-FIN": {
+  "dur": 31.7,
+  "amb": null,
+  "ambAt": []
+ },
+ "E3-01": {
+  "dur": 50.3,
+  "amb": "feerique",
+  "ambAt": []
+ },
+ "E3-perlette": {
+  "dur": 14.9,
+  "amb": null,
+  "ambAt": []
+ },
+ "E3-violette": {
+  "dur": 13.1,
+  "amb": null,
+  "ambAt": []
+ },
+ "E3-flocon": {
+  "dur": 15.0,
+  "amb": null,
+  "ambAt": []
+ },
+ "E3-FIN": {
+  "dur": 12.7,
+  "amb": null,
+  "ambAt": []
+ },
+ "E4-01": {
+  "dur": 29.5,
+  "amb": "nuit",
+  "ambAt": []
+ },
+ "E4-chameau": {
+  "dur": 13.8,
+  "amb": null,
+  "ambAt": []
+ },
+ "E4-lezard": {
+  "dur": 12.6,
+  "amb": null,
+  "ambAt": []
+ },
+ "E4-renard": {
+  "dur": 12.8,
+  "amb": null,
+  "ambAt": []
+ },
+ "E4-FIN": {
+  "dur": 31.2,
+  "amb": null,
+  "ambAt": []
+ },
+ "F-01": {
+  "dur": 36.4,
+  "amb": "feerique",
+  "ambAt": []
+ },
+ "F-SECRET-sourire": {
+  "dur": 8.1,
+  "amb": null,
+  "ambAt": []
+ },
+ "F-SECRET-ailes": {
+  "dur": 8.4,
+  "amb": null,
+  "ambAt": []
+ },
+ "F-SECRET-gentillesse": {
+  "dur": 8.4,
+  "amb": null,
+  "ambAt": []
+ },
+ "F-02": {
+  "dur": 31.9,
+  "amb": null,
+  "ambAt": []
+ },
+ "F-R-compagnon-zigzag": {
+  "dur": 23.3,
+  "amb": null,
+  "ambAt": []
+ },
+ "F-R-compagnon-perlette": {
+  "dur": 24.8,
+  "amb": null,
+  "ambAt": []
+ },
+ "F-R-compagnon-bonbonnet": {
+  "dur": 24.6,
+  "amb": null,
+  "ambAt": []
+ },
+ "F-R-voeu": {
+  "dur": 27.5,
+  "amb": null,
+  "ambAt": []
+ },
+ "F-R-reve": {
+  "dur": 17.5,
+  "amb": null,
+  "ambAt": []
+ },
+ "F-FIN": {
+  "dur": 35.0,
+  "amb": "berceuse",
+  "ambAt": []
+ }
+}

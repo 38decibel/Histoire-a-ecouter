@@ -4,18 +4,31 @@ Voix : synthèse neuronale Microsoft (edge-tts) — narrateur Henri, Lumina Élo
 Bruitages : build/sfx/*.wav (voir build_sfx.py), insérés aux balises {nom}.
 Sortie : docs/audio/clips/ID.mp3 + docs/clips.json (durées, ambiances).
 
-Usage : python3 tools/gen_clips.py [ID ...]   (sans argument : tous les clips)
+Usage : python3 tools/gen_clips.py [--histoire ID] [ID ...]   (sans argument : tous les clips)
+   --histoire trois-etoiles (défaut) | lumina-disparue
 """
 import asyncio, hashlib, json, os, re, subprocess, sys
 import numpy as np
 import edge_tts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, 'source', 'histoire.txt')
 SFX = os.path.join(ROOT, 'build', 'sfx')
 CACHE = os.path.join(ROOT, 'build', 'tts_cache')
-OUT = os.path.join(ROOT, 'docs', 'audio', 'clips')
-META = os.path.join(ROOT, 'docs', 'clips.json')
+# une histoire = un texte source + un dossier publié (scénario, clips.json, audio/clips)
+HISTOIRES = {
+    'trois-etoiles': dict(src='source/histoire.txt', dir='docs'),
+    'lumina-disparue': dict(src='source/lumina-disparue.txt', dir='docs/lumina-disparue'),
+}
+HIST = 'trois-etoiles'
+SRC = OUT = META = None
+def set_histoire(h):
+    global HIST, SRC, OUT, META
+    HIST = h
+    d = os.path.join(ROOT, HISTOIRES[h]['dir'])
+    SRC = os.path.join(ROOT, HISTOIRES[h]['src'])
+    OUT = os.path.join(d, 'audio', 'clips')
+    META = os.path.join(d, 'clips.json')
+set_histoire(HIST)
 SR = 24000
 
 VOICES = {
@@ -294,4 +307,7 @@ async def main(only):
 
 
 if __name__ == '__main__':
-    asyncio.run(main(sys.argv[1:]))
+    args = sys.argv[1:]
+    if args[:1] == ['--histoire']:
+        set_histoire(args[1]); args = args[2:]
+    asyncio.run(main(args))
