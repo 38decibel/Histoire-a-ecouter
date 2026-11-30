@@ -35,12 +35,12 @@
   ]
  },
  "P05": {
-  "dur": 26.1,
+  "dur": 24.5,
   "amb": null,
   "ambAt": []
  },
  "E1-01": {
-  "dur": 23.2,
+  "dur": 22.9,
   "amb": "feerique",
   "ambAt": []
  },
@@ -60,72 +60,72 @@
   "ambAt": []
  },
  "E1-FIN": {
-  "dur": 17.9,
+  "dur": 16.4,
   "amb": null,
   "ambAt": []
  },
  "E2-01": {
-  "dur": 28.5,
+  "dur": 30.2,
   "amb": "feerique",
   "ambAt": []
  },
  "E2-doux": {
-  "dur": 12.5,
-  "amb": null,
-  "ambAt": []
- },
- "E2-fort": {
-  "dur": 15.3,
-  "amb": null,
-  "ambAt": []
- },
- "E2-FIN": {
-  "dur": 31.7,
-  "amb": null,
-  "ambAt": []
- },
- "E3-01": {
-  "dur": 50.3,
-  "amb": "feerique",
-  "ambAt": []
- },
- "E3-perlette": {
-  "dur": 14.9,
-  "amb": null,
-  "ambAt": []
- },
- "E3-violette": {
-  "dur": 13.1,
-  "amb": null,
-  "ambAt": []
- },
- "E3-flocon": {
-  "dur": 15.0,
-  "amb": null,
-  "ambAt": []
- },
- "E3-FIN": {
   "dur": 12.7,
   "amb": null,
   "ambAt": []
  },
+ "E2-fort": {
+  "dur": 15.7,
+  "amb": null,
+  "ambAt": []
+ },
+ "E2-FIN": {
+  "dur": 34.4,
+  "amb": null,
+  "ambAt": []
+ },
+ "E3-01": {
+  "dur": 50.2,
+  "amb": "feerique",
+  "ambAt": []
+ },
+ "E3-perlette": {
+  "dur": 14.1,
+  "amb": null,
+  "ambAt": []
+ },
+ "E3-violette": {
+  "dur": 12.0,
+  "amb": null,
+  "ambAt": []
+ },
+ "E3-flocon": {
+  "dur": 14.4,
+  "amb": null,
+  "ambAt": []
+ },
+ "E3-FIN": {
+  "dur": 13.0,
+  "amb": null,
+  "ambAt": []
+ },
  "E4-01": {
-  "dur": 29.5,
+  "dur": 29.3,
   "amb": "nuit",
   "ambAt": []
  },
  "E4-chameau": {
-  "dur": 13.8,
+  "dur": 13.2,
   "amb": null,
   "ambAt": []
  },
  "E4-lezard": {
-  "dur": 12.6,
+  "dur": 11.3,
   "amb": null,
   "ambAt": []
  },
  "E4-renard": {
-  "dur": 12.8,
+  "dur": 11.4,
   "amb": null,
   "ambAt": []
  },

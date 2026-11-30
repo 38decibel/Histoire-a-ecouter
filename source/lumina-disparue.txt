@@ -60,15 +60,15 @@ Maintenant, chut… {pause} Écoute bien… {voix_lointaine} Tu entends ? Quelqu
 
 === P05
 {vent}
-« Ouf, je t'ai trouvé ! » Une petite étoile filante fonce vers toi en faisant des zigzags. C'est Zigzag !
-« Des morceaux de lumière se sont perdus en chemin, des petites étoiles tombées du ciel. Si on les retrouve, tout ira mieux. Viens, accroche-toi ! »
+«[zigzag]  Ouf, je t'ai trouvé ! » Une petite étoile filante fonce vers toi en faisant des zigzags. C'est Zigzag !
+«[zigzag]  Des morceaux de lumière se sont perdus en chemin, des petites étoiles tombées du ciel. Si on les retrouve, tout ira mieux. Viens, accroche-toi ! »
 {envol}
 Et vous filez tous les deux dans la nuit, jusqu'à un grand toboggan arc-en-ciel.
 
 === E1-01
 @amb feerique
 Zigzag te dépose tout en haut d'un toboggan arc-en-ciel. Mais… il est tout pâle. Ses couleurs se sont éteintes, comme si elles dormaient.
-« Pour le réveiller, il faut lui rendre une couleur, dit Zigzag. Mais c'est toi qui choisis ! »
+«[zigzag]  Pour le réveiller, il faut lui rendre une couleur, dit Zigzag. Mais c'est toi qui choisis ! »
 Quelle couleur veux-tu lui redonner ? Le vert ? Le jaune ? Ou le rose ?
 {carillon}
 
@@ -84,28 +84,28 @@ Tu atterris tout doux sur un gros nuage moelleux, un nuage barbe à papa !
 Tu as choisi le rose ! Le toboggan sent bon la barbe à papa. Tu glisses en riant, tu fais trois tours sur toi-même {rire} et tu atterris sur un nuage barbe à papa !
 
 === E1-FIN
-« Bien joué ! » dit Zigzag, qui te rejoint en un éclair. « Tiens, prends cette petite étoile. C'est un morceau de la lumière de Lumina, et c'est un laissez-passer : elle ouvre le chemin là où personne ne passe. »
+«[zigzag]  Bien joué ! » dit Zigzag, qui te rejoint en un éclair. «[zigzag]  Tiens, prends cette petite étoile. C'est un morceau de la lumière de Lumina, et c'est un laissez-passer : elle ouvre le chemin là où personne ne passe. »
 {jingle_etoile} Tu la ranges tout au fond de ton sac à dos magique.
 
 === E2-01
 @amb feerique
 Devant toi, un immense nuage barbe à papa bouche tout le chemin. Il est si gros et si doux qu'on aurait envie de le manger !
 Sur le nuage, un petit monsieur tout rond fait la sieste. C'est Bonbonnet, le gardien des nuages. Il ouvre un œil.
-« Qui vient troubler ma sieste ? Pour passer, il faut souffler sur mon nuage, pour le faire un peu s'envoler… Mais attention ! Souffle doux, ou souffle fort ? »
+«[bonbonnet]  Qui vient troubler ma sieste ? Pour passer, il faut souffler sur mon nuage, pour le faire un peu s'envoler… Mais attention ! Souffle doux, ou souffle fort ? »
 {carillon}
 
 === E2-doux
 Tu souffles tout doucement… {vent} Le nuage se laisse caresser et s'étire en un long pont de barbe à papa. C'est tout doux, tout sucré !
-Bonbonnet bâille : « Joli souffle, bien dosé ! »
+Bonbonnet bâille : «[bonbonnet]  Joli souffle, bien dosé ! »
 
 === E2-fort
 Tu souffles très fort… {vent} Le nuage s'envole en petits morceaux de barbe à papa, qui tourbillonnent autour de vous. {pop}
-Bonbonnet éclate de rire, la tête couverte de sucre filé ! {rire} « Ah ! Ça, c'est un coup de vent ! »
+Bonbonnet éclate de rire, la tête couverte de sucre filé ! {rire} «[bonbonnet]  Ah ! Ça, c'est un coup de vent ! »
 
 === E2-FIN
-« Bon, bon, dit Bonbonnet en se redressant. Pour passer, il faut un laissez-passer. Montre-moi ton étoile ! »
+«[bonbonnet]  Bon, bon, dit Bonbonnet en se redressant. Pour passer, il faut un laissez-passer. Montre-moi ton étoile ! »
 Tu lui montres l'étoile de Zigzag. {scintillement} Le pont s'illumine d'un coup, et tu passes de l'autre côté.
-« Lumina est passée par ici, dit Bonbonnet. Sa lumière était si faible que je l'ai à peine vue. Elle est partie vers le château de glace, au loin. Et tiens, prends cette étoile : elle ouvre les portes gelées. »
+«[bonbonnet]  Lumina est passée par ici, dit Bonbonnet. Sa lumière était si faible que je l'ai à peine vue. Elle est partie vers le château de glace, au loin. Et tiens, prends cette étoile : elle ouvre les portes gelées. »
 {jingle_etoile} Tu la ranges à côté de la première.
 
 === E3-01
@@ -113,43 +113,43 @@ Tu lui montres l'étoile de Zigzag. {scintillement} Le pont s'illumine d'un coup
 Au bout du pont de barbe à papa, un château brille de mille glaçons. Ses tours scintillent comme du cristal. Mais la grande porte est gelée, et elle ne s'ouvre pas.
 {tintements_cristallins} Tu poses l'étoile de Bonbonnet sur la serrure de glace. {grincement} La porte s'ouvre doucement, et deux licornes sortent en trottinant : Perlette, à la crinière rose, et Violette, à la crinière bleue.
 Elles sont si bavardes qu'elles finissent les phrases l'une de l'autre !
-« Lumina ? Oh oui, je l'ai vue ! dit Perlette. Elle était si pâle, on aurait dit une bougie qui s'éteint… »
-« Ça, c'est vrai ! dit Violette. Mais elle ne m'a rien dit… »
+«[perlette]  Lumina ? Oh oui, je l'ai vue ! dit Perlette. Elle était si pâle, on aurait dit une bougie qui s'éteint… »
+«[violette]  Ça, c'est vrai ! dit Violette. Mais elle ne m'a rien dit… »
 Alors, qui a vu Lumina partir vers le désert ? Perlette ? Violette ? Ou le petit flocon de neige qui danse sur ton manteau ?
 {carillon}
 
 === E3-perlette
-Tu as choisi Perlette ! « Lumina a traversé le château en courant, dit Perlette, et elle a crié : "Je dois aller voir le désert de sable magique !" »
-Violette tape du sabot, toute contente. « Tu vois ? Elle est partie vers le désert ! »
+Tu as choisi Perlette ! «[perlette]  Lumina a traversé le château en courant, dit Perlette, et elle a crié : "Je dois aller voir le désert de sable magique !" »
+Violette tape du sabot, toute contente. «[violette]  Tu vois ? Elle est partie vers le désert ! »
 
 === E3-violette
-Tu as choisi Violette ! « Lumina s'est arrêtée près de la fontaine gelée, dit Violette, et elle a regardé le désert au loin. »
-Perlette hoche la tête. « C'est bien ça ! Elle se dirigeait vers le désert. »
+Tu as choisi Violette ! «[violette]  Lumina s'est arrêtée près de la fontaine gelée, dit Violette, et elle a regardé le désert au loin. »
+Perlette hoche la tête. «[perlette]  C'est bien ça ! Elle se dirigeait vers le désert. »
 
 === E3-flocon
-Tu as choisi le flocon ! {tintement} Il tourbillonne devant toi et se pose sur ton nez. « Lumina est partie vers le désert de sable magique ! » souffle-t-il, avant de fondre doucement.
-Les deux licornes s'écrient : « Le flocon a raison ! »
+Tu as choisi le flocon ! {tintement} Il tourbillonne devant toi et se pose sur ton nez. «[flocon]  Lumina est partie vers le désert de sable magique ! » souffle-t-il, avant de fondre doucement.
+Les deux licornes s'écrient : «[perlette]  Le flocon a raison ! »
 
 === E3-FIN
 Perlette et Violette te font un petit coup de corne chacune, avec un sourire.
-« Va vite, dit Violette. Le désert est de l'autre côté des dunes. Et fais attention, la nuit y est déjà tombée… »
+«[violette]  Va vite, dit Violette. Le désert est de l'autre côté des dunes. Et fais attention, la nuit y est déjà tombée… »
 
 === E4-01
 @amb nuit
 Te voilà au pied d'un désert immense. Le sable est doré, et les dunes ressemblent à de grosses vagues figées. Le vent efface les traces de pas dès qu'on les fait.
 Il fait nuit, et tout est très sombre. On n'y voit presque rien.
-« Ouh… ça ne sent pas bon, dit Zigzag. Je ne vois presque rien ! »
+«[zigzag]  Ouh… ça ne sent pas bon, dit Zigzag. Je ne vois presque rien ! »
 Mais des petits bruits s'élèvent des dunes. Qui va te guider ? Le chameau ? Le lézard doré ? Ou le renard des sables ?
 {carillon}
 
 === E4-chameau
-Tu as choisi le chameau ! Il te fait monter sur son dos, et il avance d'un pas lent et sûr. {pas_herbe} « Accroche-toi bien, on passe la plus haute dune ! » Et tu vois, au loin, une petite lueur qui brille.
+Tu as choisi le chameau ! Il te fait monter sur son dos, et il avance d'un pas lent et sûr. {pas_herbe} «[chameau]  Accroche-toi bien, on passe la plus haute dune ! » Et tu vois, au loin, une petite lueur qui brille.
 
 === E4-lezard
-Tu as choisi le lézard doré ! Il a une peau qui scintille comme du sable au soleil. « Suis-moi, petit ami ! » Il court sur les dunes, et ses écailles brillent dans le noir, pour te montrer le chemin.
+Tu as choisi le lézard doré ! Il a une peau qui scintille comme du sable au soleil. «[lezard]  Suis-moi, petit ami ! » Il court sur les dunes, et ses écailles brillent dans le noir, pour te montrer le chemin.
 
 === E4-renard
-Tu as choisi le renard des sables ! Il a de grandes oreilles et des yeux malins. « Suis-moi, mais ne traîne pas ! » Il bondit de dune en dune, et toi, tu le suis dans le noir, sans jamais te perdre.
+Tu as choisi le renard des sables ! Il a de grandes oreilles et des yeux malins. «[renard]  Suis-moi, mais ne traîne pas ! » Il bondit de dune en dune, et toi, tu le suis dans le noir, sans jamais te perdre.
 
 === E4-FIN
 Au bout du chemin, sous une grande dune, tu découvres une oasis cachée. Il y a des palmiers qui dorment et un petit lac tout calme.

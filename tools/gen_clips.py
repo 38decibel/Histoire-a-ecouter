@@ -51,6 +51,23 @@ VOICES = {
                    fx='rubberband=pitch=1.18,equalizer=f=1800:t=q:w=1:g=4'),
     'libellule': dict(voice='fr-FR-EloiseNeural', rate='+0%', pitch='+0Hz',
                       fx='rubberband=pitch=1.42,tremolo=f=7:d=0.15'),
+    # personnages de « Lumina a disparu » (tag [nom] en tête de réplique dans source/lumina-disparue.txt)
+    'zigzag': dict(voice='fr-FR-EloiseNeural', rate='+12%', pitch='+0Hz',          # étoile filante : vive, espiègle
+                   fx='rubberband=pitch=1.3:tempo=1.04,equalizer=f=4000:t=q:w=1:g=3'),
+    'bonbonnet': dict(voice='fr-FR-HenriNeural', rate='-10%', pitch='+0Hz',         # gardien grognon, à moitié endormi
+                      fx='rubberband=pitch=0.88,lowpass=f=4500,tremolo=f=5:d=0.12'),
+    'perlette': dict(voice='fr-FR-EloiseNeural', rate='+14%', pitch='+0Hz',         # licorne bavarde
+                     fx='rubberband=pitch=1.12,equalizer=f=3000:t=q:w=1:g=3'),
+    'violette': dict(voice='fr-FR-DeniseNeural', rate='+2%', pitch='+0Hz',          # licorne douce et calme
+                     fx='rubberband=pitch=1.1,equalizer=f=2500:t=q:w=1:g=2'),
+    'flocon': dict(voice='fr-FR-EloiseNeural', rate='-4%', pitch='+0Hz',            # flocon : tout petit, murmure
+                   fx='rubberband=pitch=1.5,aecho=0.6:0.3:40:0.12,highpass=f=500'),
+    'chameau': dict(voice='fr-FR-HenriNeural', rate='-14%', pitch='+0Hz',           # chameau : grave et lent
+                    fx='rubberband=pitch=0.8,equalizer=f=250:t=q:w=1:g=5'),
+    'lezard': dict(voice='fr-FR-RemyMultilingualNeural', rate='+4%', pitch='+0Hz',  # lézard doré : vif et chaleureux
+                   fx='rubberband=pitch=1.06,equalizer=f=3500:t=q:w=1:g=4'),
+    'renard': dict(voice='fr-FR-DeniseNeural', rate='+6%', pitch='+0Hz',            # renard des sables : malin
+                   fx='rubberband=pitch=1.2,equalizer=f=2800:t=q:w=1:g=6,tremolo=f=9:d=0.1'),
     'hibou': dict(voice='fr-FR-RemyMultilingualNeural', rate='-14%', pitch='+0Hz',
                   fx='rubberband=pitch=0.87,highpass=f=90,equalizer=f=2200:t=q:w=1:g=5,aecho=0.8:0.4:80:0.15'),
 }
@@ -108,12 +125,21 @@ def tokens(cid, spk, line):
                 m = re.match(r'(\w+)(?:\s*x(\d+))?', tag)
                 ev.append(('sfx', m.group(1), int(m.group(2) or 1)))
         else:
-            # paroles rapportées « … » avec une voix de personnage (narrateur seulement)
-            if spk == 'N' and '«' in part and quote_style(cid) != 'N':
+            # paroles rapportées « … » avec une voix de personnage (narrateur seulement) :
+            # « [nom] … » donne la voix du personnage nommé, sinon la voix de la clip (QUOTE_STYLE)
+            if spk == 'N' and '«' in part and (quote_style(cid) != 'N' or '«[' in part):
                 for sub in re.split(r'(«[^»]*»)', part):
-                    if sub.strip(' ,'):
-                        v = quote_style(cid) if sub.startswith('«') else 'N'
-                        ev.append(('say', v, sub.strip('«» ').strip()))
+                    if not sub.strip(' ,'):
+                        continue
+                    if sub.startswith('«'):
+                        inner = sub[1:-1]
+                        m = re.match(r'\s*\[(\w+)\]\s*', inner)
+                        v = m.group(1) if m else quote_style(cid)
+                        if m:
+                            inner = inner[m.end():]
+                        ev.append(('say', v, inner.strip()))
+                    else:
+                        ev.append(('say', 'N', sub.strip()))
             else:
                 ev.append(('say', spk, part.strip()))
     return ev
